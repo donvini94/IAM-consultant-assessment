@@ -1,0 +1,25 @@
+[workspace]
+members = [
+    "shared",
+    "hr-system",
+    "target-saas",
+]
+resolver = "2"
+
+[workspace.dependencies]
+axum = "0.8"
+utoipa = "5"
+utoipa-swagger-ui = { version = "9", features = ["axum"] }
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+fake = { version = "4", features = ["derive"] }
+chrono = { version = "0.4", features = ["serde"] }
+thiserror = "1"
+anyhow = "1"
+rand = "0.9"
+csv = "1.4"
+sqlx = { version = "0.8", features = ["runtime-tokio-rustls", "sqlite"] }
+
+[workspace.lints.clippy]
+pedantic = "warn"
